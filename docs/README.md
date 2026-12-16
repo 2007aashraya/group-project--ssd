@@ -1,11 +1,9 @@
-# Project Documents Directory
+# Project Documents — String Formatter
 
-### Add your project documents to this folder ###
+Index of the team's design and project-management documents.
 
----
+| Document | Purpose | Owner |
+|:---------|:--------|:------|
+| [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) | Every requirement from the assessment brief, with completion status | Team Manager / Architect |
 
-#### You may wish to also edit this README to include information related to the developed application.
-
-#### This could act as a top level organisational document (or index), containing hyperlinks to the various documents and images provided.
-
----
+More documents (architecture, protocol specification, UML, code reviews, UAT) will be added here as they are written. See the planned layout at the end of the requirements checklist.

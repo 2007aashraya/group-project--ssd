@@ -20,11 +20,13 @@
 |                 |                |                |
 
 
-## APPLICATION NAME : <_insert application name_>
+## APPLICATION NAME : String Formatter
 
 ### Application Description :
 
-<_insert a short description of the purpose of your application_>
+A client–server text formatting utility built on the SSD Comms Framework. The client sends text (typed or from a file) with a formatting instruction, and the server converts it, e.g. to UPPERCASE, snake_case or camelCase, then returns the result.
+
+Requirements and progress are tracked in [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md).
 
 ---
 
