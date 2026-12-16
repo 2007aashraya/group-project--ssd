@@ -93,18 +93,22 @@ Use a **GitHub Projects** board (To do / In progress / In review / Done), one ca
 
 | Feature | Owner | Spec ref | Status | PR | Tested (JUnit) | UAT |
 |---|---|---|---|---|---|---|
-| Shared package (Command, StatusCode, Protocol, ConfigReader) | Architect | §3, §8 | Done | | n/a | n/a |
-| WordSplitter + 6 identifier styles | Server | §5.2–5.3 | | | | |
-| 5 text styles | Server | §5.1 | | | | |
-| DETECT | Server | §5.4 | | | | |
-| HELLO/BYE + state machine | Server | §4 | | | | |
-| LOAD/APPLY/UNDO/SHOW | Server | §3.2 | | | | |
-| HISTORY/STATS | Server | §3.2 | | | | |
-| REPL + aliases + help | Client | §7 | | | n/a | |
-| loadfile/save | Client | §7.2 | | | n/a | |
-| Error rendering | Client | §7.3 | | | n/a | |
-| Config file formats + files | Architect | §8 | Done | | n/a | n/a |
-| Reading config in ServerMain / ClientMain | Server+Client | §8 | | | | |
+| Shared package (Command, StatusCode, Protocol, ConfigReader) | Architect | §3, §8 | Done | #1 | n/a | n/a |
+| WordSplitter + 6 identifier styles | Server | §5.2–5.3 | Done | #2 | ✅ | ✅ UAT-03–06 |
+| 5 text styles | Server | §5.1 | Done | #2 | ✅ | ✅ UAT-07–08 |
+| DETECT | Server | §5.4 | Done | #2 | ✅ | ✅ UAT-09–10 |
+| HELLO/BYE + state machine | Server | §4 | Done | #2 | ✅ | ✅ UAT-01, 25 |
+| LOAD/APPLY/UNDO/SHOW | Server | §3.2 | Done | #2 | ✅ | ✅ UAT-11–13 |
+| HISTORY/STATS | Server | §3.2 | Done | #2 | ✅ | ✅ UAT-20–21 |
+| Command loop + help | Client | §7 | Done | #3 | n/a | ✅ UAT-17, 19, 23 |
+| loadfile/save | Client | §7.2 | Done | #3 | n/a | ✅ UAT-14–15 |
+| Error rendering | Client | §7.3 | Done | #3 | n/a | ✅ UAT-12, 16, 18 |
+| Config file formats + files | Architect | §8 | Done | #1 | n/a | n/a |
+| Reading config in ServerMain / ClientMain | Server+Client | §8 | Done | #2, #3 | n/a | ✅ UAT-01–02 |
+| JUnit test suite (100 tests) | Tester | §10 | Done | #4 | ✅ | n/a |
+| JavaDoc fixes from review R6 | Server | — | Done | #5 | ✅ | n/a |
+
+**Status on 16/12/2026:** all features merged into `main`; `mvn clean test` passes 102/102; UAT run 1 passed 25/25. Ahead of the feature-freeze milestone (M4, 4 Jan).
 
 ## 6. Risk register
 

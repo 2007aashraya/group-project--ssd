@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Written by** | System Architect |
-| **Version** | 1.0 (design). **Check against the real code in the final week and update** (checklist in §8). |
+| **Version** | 1.1 (matches the final code, checked 16/12/2026; see §8). Version 1.0 was the design plan and is kept in the Git history. |
 
 > The brief says the UML must match the **final** code. These diagrams are the plan. When the server and client are finished, compare each class with the real code, fix any differences, and commit the updated file, so Git shows both the plan and the final version.
 >
@@ -170,6 +170,7 @@ classDiagram
         +format(String text) String
         #joinWords(ArrayList~String~ words)* String
         #capitalise(String word) String
+        #joinWithSeparator(ArrayList~String~ words, String separator) String
     }
     class UpperFormatter {
         +getName() String
@@ -203,6 +204,9 @@ classDiagram
         -formatters : FormatterList
         +StyleDetector(FormatterList formatters)
         +detect(String text) String
+        -detectWithSpaces(String text) String
+        -detectWithoutSpaces(String text) String
+        -hasLetter(String text) boolean
     }
 
     Formatter <|.. TextFormatter
@@ -258,8 +262,11 @@ classDiagram
         -handleShow(DataChannel channel, ClientSession session) void
         -handleHistory(DataChannel channel, ClientSession session) void
         -handleStats(DataChannel channel, ClientSession session) void
+        -handleCommand(Command command, DataChannel channel, ClientSession session) boolean
+        -loadText(DataChannel channel, ClientSession session, String text, String command) void
         -checkStarted(ClientSession session) void
         -checkText(String text) void
+        -checkBuffer(ClientSession session) void
     }
     class ServerMain {
         +main(String[] args)$ void
@@ -278,6 +285,7 @@ classDiagram
         +ClientSession(int maxHistory)
         +start(String name) void
         +isStarted() boolean
+        +getClientName() String
         +load(String text) void
         +hasBuffer() boolean
         +getBuffer() String
@@ -371,9 +379,17 @@ classDiagram
         -scanner : Scanner
         +StringFormatterClient(String name)
         +applyLogic(DataChannel channel) void
+        -sayHello(DataChannel channel) void
         -runCommand(String line, DataChannel channel) boolean
         -sendFormat(String rest, DataChannel channel) void
+        -sendDetect(String text, DataChannel channel) void
+        -sendLoad(String text, DataChannel channel) void
         -sendLoadFile(String fileName, DataChannel channel) void
+        -sendApply(String style, DataChannel channel) void
+        -sendStats(DataChannel channel) void
+        -sendBye(DataChannel channel) void
+        -showList(DataChannel channel) void
+        -showResult(String result) void
         -saveResult(String fileName) void
         -printHelp() void
     }
@@ -381,6 +397,7 @@ classDiagram
         +main(String[] args)$ void
     }
     class ErrorPrinter {
+        -ErrorPrinter()
         +describe(String errorMessage)$ String
         -hintFor(StatusCode code)$ String
     }
@@ -486,12 +503,14 @@ sequenceDiagram
 | Class | Planned | In the code? | Differences found | UML fixed? |
 |---|---|---|---|---|
 | Command, StatusCode, Protocol, ConfigReader | ✓ | ✓ | none | ✓ |
-| Formatter, TextFormatter, IdentifierFormatter | ✓ | | | |
-| 11 formatter classes | ✓ | | | |
-| WordSplitter, FormatterList, StyleDetector | ✓ | | | |
-| StringFormatterServer, ServerMain | ✓ | | | |
-| ClientSession | ✓ | | | |
-| StringFormatterException | ✓ | | | |
-| StringFormatterClient, ClientMain, ErrorPrinter | ✓ | | | |
-| Driver | ✓ | | | |
-| StringFormatterServerTest | – | | | |
+| Formatter, TextFormatter, IdentifierFormatter | ✓ | ✓ | `IdentifierFormatter` has an extra helper `joinWithSeparator` (used by SNAKE, CONSTANT, KEBAB, DOT) | ✓ |
+| 11 formatter classes | ✓ | ✓ | none | ✓ |
+| WordSplitter, FormatterList, StyleDetector | ✓ | ✓ | `StyleDetector` split into private helpers; `detect` can throw `StringFormatterException` because it reuses `FormatterList.find` | ✓ |
+| StringFormatterServer, ServerMain | ✓ | ✓ | extra private helpers `handleCommand`, `loadText` (shared by LOAD and LOADFILE), `checkBuffer` | ✓ |
+| ClientSession | ✓ | ✓ | extra `getClientName()` | ✓ |
+| StringFormatterException | ✓ | ✓ | none | ✓ |
+| StringFormatterClient, ClientMain, ErrorPrinter | ✓ | ✓ | one private `sendX`/`showX` helper per command; private constructor on `ErrorPrinter` | ✓ |
+| Driver | ✓ | ✓ | none | ✓ |
+| StringFormatterServerTest | – | ✓ | added with `FormatterTest` (unit tests); not part of the class model | n/a |
+
+**Result (16/12/2026):** every planned class exists with the planned name, package and parent class. The only differences are extra private helper methods, which are now in the diagrams above.
