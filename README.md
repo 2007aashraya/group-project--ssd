@@ -13,10 +13,10 @@
 
 | **Team Member** | **Student ID** | **Team Role**  | **Contribution Branches** |
 |:---------------:|:--------------:|:---------------|:--------------------------|
-|   <_name 1_>    |    <_ID_1_>    | <_role_1_>     | <_branch_name(s)_>        |
-|   <_name 2_>    |    <_ID_2_>    | <_role_2_>     | <_branch_name(s)_>        |
-|   <_name 3_>    |    <_ID_3_>    | <_role_3_>     | <_branch_name(s)_>        |
-|   <_name 4_>    |    <_ID_4_>    | <_role_4_>     | <_branch_name(s)_>        |
+|   <_name 1_>    |    <_ID_1_>    | Team Manager / System Architect | `documentation` |
+|   <_name 2_>    |    <_ID_2_>    | Server-Side Programmer | `server` |
+|   <_name 3_>    |    <_ID_3_>    | Client-Side Programmer | `client` |
+|   <_name 4_>    |    <_ID_4_>    | Automated Test Engineer | `testing` |
 |                 |                |                |
 
 
@@ -24,9 +24,14 @@
 
 ### Application Description :
 
-A client–server text formatting utility built on the SSD Comms Framework. The client sends text (typed or from a file) with a formatting instruction, and the server converts it, e.g. to UPPERCASE, snake_case or camelCase, then returns the result.
+A client/server application that converts text between different letter-case styles: UPPER, lower, Title, Sentence, tOGGLE, camelCase, PascalCase, snake_case, CONSTANT_CASE, kebab-case and dot.case. It can also detect which style some text is in.
 
-Requirements and progress are tracked in [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md).
+The server keeps a separate session for each connected user. The user must say HELLO first, can load text (typed or from a file) into a working buffer, apply several styles one after another, undo changes, and view their history and statistics. The command-line client sends instructions to the server over the SSD Comms Framework and shows the results, or saves them to a file.
+
+* Design documents: [docs/README.md](docs/README.md) (start with the [System Design Specification](docs/01-System-Design-Specification.md))
+* Shared protocol classes: `src/main/java/StringFormatterApp/shared`
+* Config files: `server.properties`, `client.properties`
+* Requirements checklist (what is done, what is left): [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md)
 
 ---
 
@@ -42,8 +47,11 @@ Such sources might include software tools, internet tutorials/references, AI.
 |                         Socket Javadoc                         |  https://docs.oracle.com/javase/8/docs/api/java/net/Socket.html  |
 |  stackoverflow - How to tell if a connection has been closed?  |  https://stackoverflow.com/questions/10240694/java-socket-api-how-to-tell-if-a-connection-has-been-closed   |
 |                                                                |          |
-|  **App Specific Source example :**    NATO phonetic alphabet   |   https://en.wikipedia.org/wiki/NATO_phonetic_alphabet    | 
-| **App Specific Source example :**    Polar distance Calculator |  https://calculator.academy/polar-distance-calculator/ |
+|  **App Specific Source:** Naming conventions (camelCase, snake_case, kebab-case) | https://en.wikipedia.org/wiki/Naming_convention_(programming) |
+|  **App Specific Source:** Java Properties class (config files) | https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Properties.html |
+|  **App Specific Source:** Java regular expressions (DETECT rules) | https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html |
+|  **App Specific Source:** Mermaid diagrams (UML in docs) | https://mermaid.js.org/syntax/classDiagram.html |
+|  **AI tool:** Claude (Anthropic), used to help draft design documents and the shared package | https://claude.ai |
 |                                                                |      |
 
 You are also confirming that you have read and understood the regulations relating to [academic honesty](https://www.leedsbeckett.ac.uk/student-information/academic-skills-and-advice/academic-honesty/).
