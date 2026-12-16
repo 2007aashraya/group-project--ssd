@@ -12,6 +12,12 @@ import java.util.ArrayList;
 public class CamelFormatter extends IdentifierFormatter {
 
     /**
+     * Creates the CAMEL formatter.
+     */
+    public CamelFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "CAMEL"

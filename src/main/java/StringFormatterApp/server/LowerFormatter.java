@@ -10,6 +10,12 @@ package StringFormatterApp.server;
 public class LowerFormatter extends TextFormatter {
 
     /**
+     * Creates the LOWER formatter.
+     */
+    public LowerFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "LOWER"

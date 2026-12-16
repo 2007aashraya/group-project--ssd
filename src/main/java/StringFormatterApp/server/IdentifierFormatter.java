@@ -18,6 +18,12 @@ import java.util.ArrayList;
 public abstract class IdentifierFormatter implements Formatter {
 
     /**
+     * Creates the formatter. Only the child classes call this.
+     */
+    protected IdentifierFormatter() {
+    }
+
+    /**
      * Trims the text, splits it into words, then joins the words in this style.
      *
      * @param text the text to convert

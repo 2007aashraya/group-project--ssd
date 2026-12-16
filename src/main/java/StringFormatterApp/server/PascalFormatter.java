@@ -12,6 +12,12 @@ import java.util.ArrayList;
 public class PascalFormatter extends IdentifierFormatter {
 
     /**
+     * Creates the PASCAL formatter.
+     */
+    public PascalFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "PASCAL"

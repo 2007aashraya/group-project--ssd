@@ -12,6 +12,12 @@ import java.util.ArrayList;
 public class SnakeFormatter extends IdentifierFormatter {
 
     /**
+     * Creates the SNAKE formatter.
+     */
+    public SnakeFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "SNAKE"

@@ -12,6 +12,12 @@ import java.util.ArrayList;
 public class DotFormatter extends IdentifierFormatter {
 
     /**
+     * Creates the DOT formatter.
+     */
+    public DotFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "DOT"
