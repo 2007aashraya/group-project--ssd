@@ -9,7 +9,7 @@
 #### Update this README with your team and application details<br> (then commit back to the `main` branch)
 
 
-## TEAM NAME: <_insert team name_>
+## TEAM NAME: Team W
 
 | **Team Member** | **Student ID** | **Team Role**  | **Contribution Branches** |
 |:---------------:|:--------------:|:---------------|:--------------------------|
