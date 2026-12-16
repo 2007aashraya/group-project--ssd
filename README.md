@@ -33,6 +33,31 @@ The server keeps a separate session for each connected user. The user must say H
 * Config files: `server.properties`, `client.properties`
 * Requirements checklist (what is done, what is left): [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md)
 
+### How to run
+
+Open the project in IntelliJ (it's a Maven project, Java 21), or use the command line from the project folder:
+
+| What | How |
+|---|---|
+| Run all JUnit tests | `mvn test` (102 tests) |
+| Start the server | run `StringFormatterApp.server.ServerMain` (reads `server.properties`) |
+| Start a client | run `StringFormatterApp.client.ClientMain` (reads `client.properties`), then type `help` |
+| Quick demo (server + client together) | run `StringFormatterApp.Driver` |
+
+Example session:
+```
+> format snake Hello World
+hello_world
+> load user account id
+Loaded 15 characters
+> apply pascal
+UserAccountId
+> undo
+user account id
+> quit
+GOODBYE
+```
+
 ---
 
 By submitting this work you are confirming that the work in this repo is your own, with all credit given to any sources of help.
@@ -51,7 +76,7 @@ Such sources might include software tools, internet tutorials/references, AI.
 |  **App Specific Source:** Java Properties class (config files) | https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Properties.html |
 |  **App Specific Source:** Java regular expressions (DETECT rules) | https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html |
 |  **App Specific Source:** Mermaid diagrams (UML in docs) | https://mermaid.js.org/syntax/classDiagram.html |
-|  **AI tool:** Claude (Anthropic), used to help draft design documents and the shared package | https://claude.ai |
+|  **AI tool:** Claude (Anthropic), used to help draft the design documents and shared package, and to write the server, client and JUnit test code; commits made with its help carry a `Co-Authored-By: Claude` line | https://claude.ai |
 |                                                                |      |
 
 You are also confirming that you have read and understood the regulations relating to [academic honesty](https://www.leedsbeckett.ac.uk/student-information/academic-skills-and-advice/academic-honesty/).
