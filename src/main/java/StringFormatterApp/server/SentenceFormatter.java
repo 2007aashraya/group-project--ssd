@@ -11,6 +11,12 @@ package StringFormatterApp.server;
 public class SentenceFormatter extends TextFormatter {
 
     /**
+     * Creates the SENTENCE formatter.
+     */
+    public SentenceFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "SENTENCE"

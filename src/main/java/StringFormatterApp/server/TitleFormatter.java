@@ -11,6 +11,12 @@ package StringFormatterApp.server;
 public class TitleFormatter extends TextFormatter {
 
     /**
+     * Creates the TITLE formatter.
+     */
+    public TitleFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "TITLE"

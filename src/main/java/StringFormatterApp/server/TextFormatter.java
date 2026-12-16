@@ -14,6 +14,12 @@ package StringFormatterApp.server;
 public abstract class TextFormatter implements Formatter {
 
     /**
+     * Creates the formatter. Only the child classes call this.
+     */
+    protected TextFormatter() {
+    }
+
+    /**
      * Trims the text, then converts it.
      *
      * @param text the text to convert

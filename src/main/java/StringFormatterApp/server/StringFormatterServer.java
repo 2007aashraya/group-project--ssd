@@ -150,6 +150,13 @@ public class StringFormatterServer extends Server {
 
     /**
      * HELLO: STRING name → STRING "WELCOME name".
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws ErrorReportException if the client sends an error message
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleHello(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, ErrorReportException, StringFormatterException {
@@ -166,6 +173,12 @@ public class StringFormatterServer extends Server {
 
     /**
      * STYLES: nothing → INT count, then one STRING per style, sorted A–Z.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleStyles(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, StringFormatterException {
@@ -180,6 +193,13 @@ public class StringFormatterServer extends Server {
     /**
      * FORMAT: STRING style, STRING text → STRING result.
      * Rule 1: both parameters are read before anything is checked.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws ErrorReportException if the client sends an error message
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleFormat(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, ErrorReportException, StringFormatterException {
@@ -196,6 +216,13 @@ public class StringFormatterServer extends Server {
 
     /**
      * DETECT: STRING text → STRING style name.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws ErrorReportException if the client sends an error message
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleDetect(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, ErrorReportException, StringFormatterException {
@@ -209,6 +236,13 @@ public class StringFormatterServer extends Server {
 
     /**
      * LOAD: STRING text → INT number of characters.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws ErrorReportException if the client sends an error message
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleLoad(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, ErrorReportException, StringFormatterException {
@@ -219,6 +253,13 @@ public class StringFormatterServer extends Server {
     /**
      * LOADFILE: DATA file bytes → INT number of characters.
      * The bytes are turned back into text as UTF-8.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws ErrorReportException if the client sends an error message
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleLoadFile(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, ErrorReportException, StringFormatterException {
@@ -235,6 +276,10 @@ public class StringFormatterServer extends Server {
      * @param session this client's session
      * @param text    the text received
      * @param command "LOAD" or "LOADFILE", for the history
+     *
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void loadText(DataChannel channel, ClientSession session, String text, String command)
             throws IOException, ProtocolViolationException, StringFormatterException {
@@ -247,6 +292,13 @@ public class StringFormatterServer extends Server {
 
     /**
      * APPLY: STRING style → STRING new buffer.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws ErrorReportException if the client sends an error message
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleApply(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, ErrorReportException, StringFormatterException {
@@ -263,6 +315,12 @@ public class StringFormatterServer extends Server {
 
     /**
      * UNDO: nothing → STRING previous buffer.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleUndo(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, StringFormatterException {
@@ -277,6 +335,12 @@ public class StringFormatterServer extends Server {
 
     /**
      * SHOW: nothing → STRING buffer.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleShow(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, StringFormatterException {
@@ -287,6 +351,12 @@ public class StringFormatterServer extends Server {
 
     /**
      * HISTORY: nothing → INT count, then one STRING per entry, oldest first.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleHistory(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, StringFormatterException {
@@ -300,6 +370,12 @@ public class StringFormatterServer extends Server {
 
     /**
      * STATS: nothing → INT total requests, INT total formats, STRING most used style.
+     *
+     * @param channel the channel used to talk to the client
+     * @param session this client's session
+     * @throws IOException if the connection fails
+     * @throws ProtocolViolationException if a message of the wrong type arrives
+     * @throws StringFormatterException if the request breaks a rule in spec section 3.3
      */
     private void handleStats(DataChannel channel, ClientSession session)
             throws IOException, ProtocolViolationException, StringFormatterException {

@@ -16,6 +16,12 @@ import StringFormatterApp.shared.Protocol;
 public class ServerMain {
 
     /**
+     * Private constructor, because this class only holds main() and is never turned into an object.
+     */
+    private ServerMain() {
+    }
+
+    /**
      * Reads the config file and starts the server.
      *
      * @param args not used

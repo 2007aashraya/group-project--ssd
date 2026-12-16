@@ -12,6 +12,12 @@ import java.util.ArrayList;
 public class ConstantFormatter extends IdentifierFormatter {
 
     /**
+     * Creates the CONSTANT formatter.
+     */
+    public ConstantFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "CONSTANT"

@@ -12,6 +12,12 @@ import java.util.ArrayList;
 public class KebabFormatter extends IdentifierFormatter {
 
     /**
+     * Creates the KEBAB formatter.
+     */
+    public KebabFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "KEBAB"

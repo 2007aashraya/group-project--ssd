@@ -10,6 +10,12 @@ package StringFormatterApp.server;
 public class ToggleFormatter extends TextFormatter {
 
     /**
+     * Creates the TOGGLE formatter.
+     */
+    public ToggleFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "TOGGLE"

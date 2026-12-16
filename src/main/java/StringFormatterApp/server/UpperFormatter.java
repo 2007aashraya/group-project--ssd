@@ -10,6 +10,12 @@ package StringFormatterApp.server;
 public class UpperFormatter extends TextFormatter {
 
     /**
+     * Creates the UPPER formatter.
+     */
+    public UpperFormatter() {
+    }
+
+    /**
      * Returns the style name.
      *
      * @return "UPPER"
