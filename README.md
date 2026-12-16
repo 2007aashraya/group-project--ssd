@@ -13,10 +13,10 @@
 
 | **Team Member** | **Student ID** | **Team Role**  | **Contribution Branches** |
 |:---------------:|:--------------:|:---------------|:--------------------------|
-|   <_name 1_>    |    <_ID_1_>    | Team Manager / System Architect | `documentation` |
-|   <_name 2_>    |    <_ID_2_>    | Server-Side Programmer | `server` |
-|   <_name 3_>    |    <_ID_3_>    | Client-Side Programmer | `client` |
-|   <_name 4_>    |    <_ID_4_>    | Automated Test Engineer | `testing` |
+| Nabin Basnet | c7682975 | Team Manager / System Architect | `documentation` |
+| Aashraya Gyawali | c7682987 | Server-Side Programmer | `server` |
+| Brabim Poudel | c7683997 | Client-Side Programmer | `client` |
+| Pema Phuntsok Tamang | c7684019 | Automated Test Engineer | `testing` |
 |                 |                |                |
 
 

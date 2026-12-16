@@ -36,12 +36,12 @@
 | [E. Role 4 — Automated test engineer](#e-role-4--automated-test-engineer) | 8 | 8 |
 | [F. String Formatter features](#f-string-formatter--application-features) | 14 | 14 |
 | [G. Good practice & learning outcomes](#g-good-practice--learning-outcomes) | 10 | 11 |
-| [H. Version control](#h-version-control--team-workflow) | 6 | 7 |
-| [I. Deliverables & submission](#i-deliverables--submission-each-member) | 1 | 6 |
-| [J. Presentation](#j-final-team-presentation) | 0 | 7 |
-| **Total** | **75** | **90** |
+| [H. Version control](#h-version-control--team-workflow) | 7 | 7 |
+| [I. Deliverables & submission](#i-deliverables--submission-each-member) | 2 | 6 |
+| [J. Presentation](#j-final-team-presentation) | 3 | 7 |
+| **Total** | **80** | **90** |
 
-**The software is finished.** What's left is the team's names and IDs in the README, the meeting log, and the submission and presentation in January (sections I and J).
+**The software is finished.** The team table and slides are done. What's left: the team name, the meeting log, MyBeckett registration and uploads, and giving the presentation in January.
 
 _Last updated: 16 Dec 2026 · `main` passes `mvn clean test` (102 tests, 0 failures) · UAT run 1: 25/25_
 
@@ -53,10 +53,10 @@ Fill in the names and student IDs in the main [README](../README.md) as well.
 
 | Role | Member | Contribution branch(es) |
 |:-----|:-------|:------------------------|
-| R1 — Team Manager / System Architect / Designer | _name_ | `documentation` |
-| R2 — Server-side programmer | _name_ | `server` |
-| R3 — Client-side programmer | _name_ | `client` |
-| R4 — Automated test engineer | _name_ | `testing` |
+| R1 — Team Manager / System Architect / Designer | Nabin Basnet (c7682975) | `documentation` |
+| R2 — Server-side programmer | Aashraya Gyawali (c7682987) | `server` |
+| R3 — Client-side programmer | Brabim Poudel (c7683997) | `client` |
+| R4 — Automated test engineer | Pema Phuntsok Tamang (c7684019) | `testing` |
 
 ---
 
@@ -190,7 +190,7 @@ From the brief: "All developed solutions MUST adhere to the following general pr
 | H3 | Role branches: `server`, `client`, `testing`, `documentation` | R1 | ✅ | All four exist |
 | H4 | **Meaningful commit messages** | ALL | ✅ | `type(scope): summary` format on every branch |
 | H5 | Branches **merged into `main`** through reviewed Pull Requests | R1 | ✅ | PRs #1–#5 |
-| H6 | README **team table** completed (names, IDs, roles, branches) | R1 | 🟡 | Roles and branches filled; **names and student IDs missing** |
+| H6 | README **team table** completed (names, IDs, roles, branches) | R1 | ✅ | Names, IDs, roles and branches filled (team name still to choose) |
 | H7 | README **sources table** completed, including AI tools | ALL | ✅ | README sources table |
 
 ---
@@ -200,9 +200,9 @@ From the brief: "All developed solutions MUST adhere to the following general pr
 | ID | Requirement | Owner | Status | Evidence / notes |
 |:---|:------------|:-----:|:------:|:-----------------|
 | I1 | **Zip** of all artefacts you personally produced uploaded to **MyBeckett** | ALL | ⬜ | Due w/c 11 Jan |
-| I2 | **Version-control branches** you contributed to, identified | ALL | 🟡 | Branch column in README filled; needs names |
+| I2 | **Version-control branches** you contributed to, identified | ALL | ✅ | README team table: each member and their branch |
 | I3 | **Link to the GitHub repository** submitted on MyBeckett | ALL | ⬜ | |
-| I4 | **Your own presentation slides** uploaded to MyBeckett | ALL | ⬜ | Architect plan: [06-Presentation-Plan.md](06-Presentation-Plan.md) |
+| I4 | **Your own presentation slides** uploaded to MyBeckett | ALL | 🟡 | Slides ready in [presentations/](presentations/), one deck per role, with speaker notes. Upload to MyBeckett |
 | I5 | Work of others **fully acknowledged and referenced** | ALL | ✅ | README sources table |
 | I6 | The application is **registered on MyBeckett** (one team per application) | R1 | ⬜ | Confirm String Formatter is reserved for us |
 
@@ -213,10 +213,10 @@ From the brief: "All developed solutions MUST adhere to the following general pr
 | ID | Requirement | Owner | Status | Notes |
 |:---|:------------|:-----:|:------:|:------|
 | J1 | Team presentation of about **20 minutes** in total | ALL | ⬜ | |
-| J2 | Each member presents **about 5 minutes** on **their own contribution only** | ALL | ⬜ | |
-| J3 | Slides show **all artefacts**: designs, source code, documentation | ALL | ⬜ | |
-| J4 | Shows **how** the system was built, not just a demo | ALL | ⬜ | |
-| J5 | Commit history / branches shown as evidence | ALL | ⬜ | `git log --graph --all` or GitHub Insights → Network |
+| J2 | Each member presents **about 5 minutes** on **their own contribution only** | ALL | 🟡 | Each deck is 6–7 slides about that member's own role. Practise to 5 minutes |
+| J3 | Slides show **all artefacts**: designs, source code, documentation | ALL | ✅ | Decks show the design, UML, real code, tests and docs |
+| J4 | Shows **how** the system was built, not just a demo | ALL | ✅ | Code walk-throughs (main loop, handlers, parsing, tests) |
+| J5 | Commit history / branches shown as evidence | ALL | ✅ | Branch and PR slide plus each member's commit list. Live: `git log --graph --all` or GitHub Insights → Network |
 | J6 | Rehearsed for **timing** (5 minutes each) | ALL | ⬜ | Plan: Fri 8 Jan |
 | J7 | **Every member attends**: absence without mitigation = Non-Submission | ALL | ⬜ | |
 
